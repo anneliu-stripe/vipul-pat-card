@@ -1,0 +1,142 @@
+/* common.css — inlined snapshot from html-doc skill */
+/*
+ * Common design tokens shared across html-effectiveness templates.
+ *
+ * Loaded before each template's inline <style> so file-specific overrides
+ * (different font fallback lists, extra tokens) cascade and win.
+ *
+ * Palette: Stripe Partner Ecosystem — light mode.
+ *   Brand   — White (page bg), Slate (headlines), Dark Gray (body),
+ *             Blurple (primary brand color), Light Gray (section fields).
+ *   Accent  — Cyan (supporting), Turquoise / Amber / Magenta (sparingly,
+ *             in graphs / charts / diagrams only).
+ *
+ * --slate-200 / --slate-300 / --slate-500 / --blurple-700 are extrapolated
+ * intermediate steps (not in the source guide) to fill the gap between
+ * Light Gray and Dark Gray for borders / muted text, and to give the
+ * accent a hover / active variant. They follow Stripe.js's slate scale.
+ */
+
+:root {
+  /* Stripe brand palette */
+  --white:        #FFFFFF;
+  --blurple:      #635BFF;
+  --slate:        #0A2540; /* headline text */
+  --dark-gray:    #425466; /* body text */
+  --light-gray:   #F6F9FC; /* section / field background */
+
+  /* Stripe accent palette — use sparingly */
+  --cyan:         #80E9FF; /* supporting accent */
+  --turquoise:    #11EFE3;
+  --amber:        #FFBB00;
+  --magenta:      #FF80FF;
+
+  /* Code block syntax colors (used inside a .code container) */
+  --code-kw:      #ACCCFA;            /* keywords / function definition */
+  --code-fn:      #93D1EA;            /* function & identifier names    */
+  --code-str:     var(--olive);       /* strings    (→ turquoise)       */
+  --code-num:     var(--amber);       /* numbers                        */
+  --code-cm:      var(--gray-500);    /* comments / dimmed text         */
+
+  /* Derived intermediate steps (not in the source guide) */
+  --slate-200:    #E3E8EE; /* very light border */
+  --slate-300:    #C1C9D2; /* light border / divider */
+  --slate-500:    #8898AA; /* muted body / mid grey */
+  --blurple-700:  #5851DD; /* darker blurple — hover / active */
+
+  /* Legacy semantic aliases (kept so existing templates pick up the new palette). */
+  --ivory:  var(--white);        /* page background  (was #FAF9F5) */
+  --clay:   var(--blurple);      /* primary accent   (was #D97757) */
+  --clay-d: var(--blurple-700);  /* accent hover     (was #B85C3E) */
+  --rust:   var(--magenta);      /* warm accent      (was #B04A3F) */
+  --oat:    var(--light-gray);   /* soft accent fill (was #E3DACC) */
+  --olive:  var(--turquoise);    /* positive / success (was #788C5D) */
+  --sky:    var(--slate-500);    /* cool muted       (was #6A8CAF) */
+  --paper:  var(--white);
+
+  /* Gray scale → cool slate scale */
+  --gray-50:  var(--light-gray);
+  --gray-100: var(--light-gray);
+  --gray-150: var(--light-gray);
+  --gray-200: var(--slate-200);
+  --gray-300: var(--slate-300);
+  --gray-500: var(--slate-500);
+  --gray-700: var(--dark-gray);
+  --gray-800: var(--dark-gray);
+  --g100:     var(--light-gray);
+  --g200:     var(--slate-200);
+  --g300:     var(--slate-300);
+  --g500:     var(--slate-500);
+  --g700:     var(--dark-gray);
+
+  /* Layout */
+  --border:       1.5px solid var(--gray-300);
+  --card-border:  1.5px solid var(--gray-300);
+  --card-shadow:  0 4px 14px rgba(10, 37, 64, 0.08); /* slate @ 8% */
+  --radius-panel: 12px;
+  --radius-row:   8px;
+
+  /* Typography */
+  --serif: ui-serif, Georgia, 'Times New Roman', serif;
+  --sans:  system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono:  ui-monospace, 'SF Mono', Menlo, Monaco, monospace;
+}
+
+/* Universal box-sizing reset (every template includes at least this). */
+* { box-sizing: border-box; }
+
+/*
+ * Shared code-block syntax tokens.
+ *
+ * Any element with class="code" (either a wrapper <div class="code"><pre>…</pre></div>
+ * or a <pre class="code">…</pre> directly) gets these descendant token colors.
+ * Common.css also supplies the repeated dark container shell for div/pre code
+ * blocks. Templates only need local overrides when their panel differs.
+ *
+ *   <span class="kw">  keywords / function definition / SQL keywords
+ *   <span class="fn">  function names, identifiers
+ *   <span class="str"> string literals
+ *   <span class="num"> numeric literals
+ *   <span class="cm">  comments
+ *   <span class="dim"> alias for cm (paths, dimmed inline notes)
+ */
+.code .kw  { color: var(--code-kw); }
+.code .fn  { color: var(--code-fn); }
+.code .str { color: var(--code-str); }
+.code .num { color: var(--code-num); }
+.code .cm,
+.code .dim { color: var(--code-cm); }
+
+/*
+ * Shared dark code-block shell used by the code-heavy templates.
+ *
+ * Do not wrap these in :where(): its zero specificity loses to the common
+ * template reset `* { padding: 0 }`, which stripped the inner padding from
+ * div.code shells. Use normal selectors so (element + .code) beats the star
+ * reset; templates can still override with a more specific selector or later
+ * rules (diff viewers, light panels, etc.).
+ */
+div.code,
+pre.code {
+  background: var(--html-doc-code-bg, var(--slate));
+  border-radius: var(--html-doc-code-radius, 12px);
+  padding: var(--html-doc-code-padding, 18px 20px);
+  overflow-x: auto;
+}
+
+div.code > pre {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--html-doc-code-font-size, 12.5px);
+  line-height: var(--html-doc-code-line-height, 1.65);
+  color: var(--html-doc-code-color, #E8E6DE);
+  white-space: pre;
+}
+
+pre.code {
+  font-family: var(--mono);
+  font-size: var(--html-doc-code-font-size, 12.5px);
+  line-height: var(--html-doc-code-line-height, 1.65);
+  color: var(--html-doc-code-color, #E8E6DE);
+  white-space: pre;
+}

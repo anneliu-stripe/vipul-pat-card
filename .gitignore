@@ -1,0 +1,7 @@
+node_modules
+book.json
+book.json.tmp
+backup-doc.json
+backup-doc.json.tmp
+backup-doc.json.lock
+.netlify
