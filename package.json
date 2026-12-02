@@ -3,8 +3,7 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "build": "node build.js",
-    "seed": "node scripts/seed-blobs.js"
+    "build": "node build.js"
   },
   "dependencies": {
     "@netlify/blobs": "^10.7.13"
